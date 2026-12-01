@@ -107,7 +107,11 @@ h1{font-weight:300;font-size:clamp(22px,5vw,34px);line-height:1.1;letter-spacing
 .ph small{font-size:13px;color:var(--faint)}
 .below{position:absolute;opacity:0;transition:opacity .35s;pointer-events:none}
 .below.on{opacity:1;pointer-events:auto}
-.below input{width:100%;height:48px;border:0;border-bottom:1.5px solid var(--mid);background:transparent;font:400 19px Jost,sans-serif;color:var(--ink);text-align:center;padding:0;border-radius:0}
+.arow{display:flex;gap:10px;align-items:flex-end}
+.ok{flex:none;min-width:56px;height:44px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font:400 16px Jost,sans-serif;letter-spacing:.04em;cursor:pointer;border-radius:0;padding:0 14px}
+.ok:hover{background:#000}
+.ok:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.below input{flex:1;width:100%;height:48px;border:0;border-bottom:1.5px solid var(--mid);background:transparent;font:400 19px Jost,sans-serif;color:var(--ink);text-align:center;padding:0;border-radius:0}
 .below input:focus{outline:none;border-bottom-color:var(--red)}
 .below input::placeholder{color:var(--light)}
 .below input.bad{border-bottom-color:var(--red);animation:nudge .35s}
@@ -164,7 +168,7 @@ h1{font-weight:300;font-size:clamp(22px,5vw,34px);line-height:1.1;letter-spacing
     <div class="face back" id="fback"></div>
   </div>
   <form class="below" id="below">
-    <input id="answer" placeholder="Lösungswort" aria-label="Lösungswort" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="enter">
+    <div class="arow"><input id="answer" type="text" placeholder="Lösungswort" aria-label="Lösungswort" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="ok" id="asend" type="submit">OK</button></div>
     <p id="amsg" role="status"></p>
   </form>
   <button class="x" id="dclose" type="button" aria-label="Schließen">×</button>
@@ -184,7 +188,7 @@ h1{font-weight:300;font-size:clamp(22px,5vw,34px);line-height:1.1;letter-spacing
     <h2 id="rt">Spielregeln</h2>
     <ol>
       <li>Vom 1. bis 24. Dezember öffnet sich jeden Tag ein Türchen. Das rote ist das von heute. Verpasste Türchen kannst du jederzeit nachholen.</li>
-      <li>Hinter jedem Türchen steckt ein Rätsel. Tipp das Lösungswort ein und drück Enter. Du erfährst sofort, ob es stimmt.</li>
+      <li>Hinter jedem Türchen steckt ein Rätsel. Tipp das Lösungswort ein und drück auf „OK“ oder Enter. Du erfährst sofort, ob es stimmt.</li>
       <li>Steht beim Rätsel ein Hinweis in Klammern, zum Beispiel „Vor- und Nachname“, halte dich daran.</li>
       <li>Für jede richtige Antwort bekommst du ihren Anfangsbuchstaben. Er landet unter „Deine Buchstaben“.</li>
       <li>Alle 24 Buchstaben ergeben zusammen einen Satz. Die Lücken zeigen dir, wie lang die Wörter sind.</li>
@@ -517,6 +521,7 @@ grid.addEventListener('click', e => {
 const norm = w => w.toLocaleLowerCase('de-DE').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z]/g, '');
 const fp = async w => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('aq|' + w)); return [...new Uint8Array(b)].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join(''); };
 let checking = false;
+$('answer').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.keyCode === 13) && !e.isComposing) { e.preventDefault(); below.requestSubmit ? below.requestSubmit() : below.dispatchEvent(new Event('submit', {cancelable: true})); } });
 $('answer').addEventListener('input', () => { $('amsg').textContent = ''; $('answer').classList.remove('bad'); $('fback').classList.remove('bad'); });
 below.addEventListener('submit', async e => {
   e.preventDefault();
