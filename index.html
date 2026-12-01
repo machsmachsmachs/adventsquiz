@@ -112,6 +112,10 @@ h1{font-weight:300;font-size:clamp(22px,5vw,34px);line-height:1.1;letter-spacing
 .below input::placeholder{color:var(--light)}
 .below input.bad{border-bottom-color:var(--red);animation:nudge .35s}
 #amsg{margin:10px 0 0;min-height:1.4em;text-align:center;font-size:15px;color:var(--red)}
+.below input.good{color:#2f7d4f;border-bottom-color:#2f7d4f;border-bottom-width:2px}
+#amsg.good{color:#2f7d4f}
+.back.good{border-color:#2f7d4f;box-shadow:0 0 0 3px rgba(47,125,79,.35),0 18px 40px rgba(60,70,85,.12)}
+.back.bad{border-color:var(--red)}
 .x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:transparent;color:var(--faint);font:300 30px/1 Jost,sans-serif;cursor:pointer;opacity:0;transition:opacity .35s}
 .stage.lit .x{opacity:1}
 .x:hover{color:var(--ink)}
@@ -472,7 +476,7 @@ const openDoor = (n, b) => {
     ? `<img src="${d.img}" alt=""><div class="cap"><p>${d.q}</p></div>`
     : `<div class="ph"><b>${n}</b><p>${d.q}</p><small>Platzhalter für dein Foto</small></div>`;
   $('answer').value = state.answers[n] || '';
-  $('amsg').textContent = ''; $('answer').classList.remove('bad');
+  $('amsg').textContent = ''; $('amsg').classList.remove('good'); $('answer').classList.remove('bad', 'good'); $('answer').readOnly = false; $('fback').classList.remove('good', 'bad');
   flip.style.transition = 'none';
   setRect(flip, b.getBoundingClientRect());
   flip.style.transform = 'rotateY(0deg)';
@@ -505,10 +509,10 @@ grid.addEventListener('click', e => {
 const norm = w => w.toLocaleLowerCase('de-DE').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z]/g, '');
 const fp = async w => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('aq|' + w)); return [...new Uint8Array(b)].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join(''); };
 let checking = false;
-$('answer').addEventListener('input', () => { $('amsg').textContent = ''; $('answer').classList.remove('bad'); });
+$('answer').addEventListener('input', () => { $('amsg').textContent = ''; $('answer').classList.remove('bad'); $('fback').classList.remove('bad'); });
 below.addEventListener('submit', async e => {
   e.preventDefault();
-  if (checking) return;
+  if (checking || $('answer').readOnly) return;
   const w = $('answer').value.trim();
   const l = firstLetter(w);
   if (!l) return;
@@ -518,6 +522,9 @@ below.addEventListener('submit', async e => {
   checking = false;
   if (!right) {
     const a = $('answer'); a.classList.remove('bad'); void a.offsetWidth; a.classList.add('bad');
+    $('fback').classList.add('bad');
+    // ganze Karte wackelt
+    if (DUR && flip.animate) flip.animate([0, -10, 10, -8, 8, -4, 0].map(x => ({transform: `rotateY(180deg) translateX(${x}px)`})), {duration: 450, easing: 'ease-out'});
     const lg = state.log[cur] || (state.log[cur] = {o: new Date().toISOString(), w: 0}); lg.w = (lg.w || 0) + 1; save();
     $('amsg').textContent = 'Leider falsch. Versuch’s nochmal.';
     return;
@@ -526,8 +533,14 @@ below.addEventListener('submit', async e => {
   state.answers[cur] = w;
   const lg = state.log[cur] || (state.log[cur] = {o: new Date().toISOString(), w: 0}); if (!lg.s) lg.s = new Date().toISOString();
   save();
-  closeDoor();
-  setTimeout(() => { if (!had) newTile = cur; render(); }, DUR);
+  // grün bestätigen, kurz stehen lassen, dann zurückdrehen
+  $('answer').classList.remove('bad'); $('answer').classList.add('good'); $('answer').readOnly = true;
+  $('fback').classList.remove('bad'); $('fback').classList.add('good');
+  $('amsg').textContent = 'Richtig!'; $('amsg').classList.add('good');
+  setTimeout(() => {
+    closeDoor();
+    setTimeout(() => { if (!had) newTile = cur; render(); }, DUR);
+  }, 1100);
 });
 $('dclose').addEventListener('click', closeDoor);
 stage.addEventListener('click', e => { if (e.target === stage) closeDoor(); });
