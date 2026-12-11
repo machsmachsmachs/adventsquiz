@@ -27,6 +27,8 @@ h1{font-weight:300;font-size:clamp(22px,5vw,34px);line-height:1.1;letter-spacing
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,2.4vw,18px)}
 .door{aspect-ratio:1;background:transparent;border:1.5px solid var(--light);color:var(--light);font:300 clamp(20px,4vw,28px)/1 Jost,sans-serif;display:grid;place-items:center;cursor:pointer;padding:0;border-radius:0;transition:border-color .3s,color .3s,background .3s;-webkit-tap-highlight-color:transparent}
 .door.past{border-color:var(--mid);color:var(--mid)}
+.door.past.done{border-color:#8cbf9c;color:#3f8a5a;background:rgba(120,190,140,.14)}
+.door.past.open{border-color:#e3a6a2;color:#c25e58;background:rgba(220,110,100,.08)}
 .door.today{border-color:var(--red);color:var(--red)}
 .door.future{cursor:default}
 .door:not(.future):hover{background:rgba(255,255,255,.7)}
@@ -321,7 +323,15 @@ const firstLetter = w => { const m = w.trim().match(/\p{L}/u); return m ? up(m[0
 const grid = $('grid');
 const renderDoors = () => {
   grid.innerHTML = ORDER.map(n => `<button class="door ${dayState(n)}" type="button" data-n="${n}" aria-label="Tür ${n}">${n}</button>`).join('');
+  paintDoors();
 };
+// vergangene Türen: grün = gelöst, rot = noch offen; heute bleibt rot umrandet
+const paintDoors = () => grid.querySelectorAll('.door').forEach(b => {
+  const n = +b.dataset.n, solved = !!(state.answers && state.answers[n]);
+  b.classList.toggle('done', solved);
+  b.classList.toggle('open', !solved);
+  b.setAttribute('aria-label', `Tür ${n}` + (dayState(n) === 'future' ? '' : solved ? ', gelöst' : ', noch offen'));
+});
 
 // Status
 const first = new Date(YEAR, 11, 1);
@@ -339,6 +349,7 @@ $('words').innerHTML = (() => { let k = 0; return WORDS.map(len => '<div class="
 const slotEls = [...document.querySelectorAll('.slot')];
 const tileHTML = n => `<span class="tile${selected === n ? ' sel' : ''}${newTile === n ? ' new' : ''}" role="button" tabindex="0" data-n="${n}" aria-label="Buchstabe ${letterOf(n)}">${letterOf(n)}</span>`;
 const render = () => {
+  paintDoors();
   const placed = new Set(state.slots.filter(Boolean));
   const free = Object.keys(state.answers).map(Number).filter(n => !placed.has(n) && letterOf(n));
   $('pool').innerHTML = free.length ? free.map(tileHTML).join('') : '<span class="empty">Für jede richtige Antwort landet hier ein Buchstabe.</span>';
