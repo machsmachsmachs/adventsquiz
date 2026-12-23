@@ -216,7 +216,7 @@ h1{font-weight:300;font-size:clamp(22px,5vw,34px);line-height:1.1;letter-spacing
     <div class="words" id="words"></div>
     <div class="check">
       <button class="btn" id="check" type="button" disabled>Prüfen</button>
-      <button class="btn gopen" id="gopen" type="button" hidden>Deine Geschenke</button>
+      <button class="btn gopen" id="gopen" type="button" hidden>Geschenke</button>
       <p id="msg" role="status"></p>
     </div>
   </section>
@@ -422,7 +422,7 @@ const slotEls = [...document.querySelectorAll('.slot')];
 const tileHTML = n => `<span class="tile${selected === n ? ' sel' : ''}${newTile === n ? ' new' : ''}" role="button" tabindex="0" data-n="${n}" aria-label="Buchstabe ${letterOf(n)}">${letterOf(n)}</span>`;
 const render = () => {
   paintDoors();
-  $('gopen').hidden = !state.won;
+  $('gopen').hidden = !state.won; $('check').hidden = !!state.won;
   const placed = new Set(state.slots.filter(Boolean));
   const free = Object.keys(state.answers).map(Number).filter(n => !placed.has(n) && letterOf(n));
   $('pool').innerHTML = free.length ? free.map(tileHTML).join('') : '<span class="empty">Für jede richtige Antwort landet hier ein Buchstabe.</span>';
@@ -524,7 +524,7 @@ const login = async name => {
   if (uid !== name.toLocaleLowerCase('de-DE')) return;
   if (r && r !== 'none' && valid(r)) { state = r; ls.set(KEY + '-u-' + uid, JSON.stringify(state)); fill(); }
   else if (r === 'none') push();
-  if (giftPreview) { state.rules = true; setTimeout(() => openWin($('check')), 400); }
+  if (giftPreview) { state.rules = true; state.won = true; render(); setTimeout(() => openWin($('gopen')), 400); }
   else if (!state.rules) setTimeout(openRules, 400);
 };
 $('login').addEventListener('submit', e => {
@@ -642,7 +642,7 @@ below.addEventListener('submit', async e => {
 });
 $('dclose').addEventListener('click', closeDoor);
 stage.addEventListener('click', e => { if (e.target === stage) closeDoor(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDoor(); closeWin(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDoor(); winBack(); } });
 
 // Spielregeln: klappt aus dem Button oben rechts auf und wieder hinein
 let rulesBusy = false;
@@ -757,8 +757,10 @@ const closeWin = () => {
   const a = $('gcard').animate([{transform: 'none', opacity: 1}, {transform: fromRect($('gcard'), target), opacity: .2}], {duration: DUR, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'forwards'});
   a.onfinish = () => { done(); a.cancel(); };
 };
-$('wclose').addEventListener('click', closeWin);
-$('win').addEventListener('click', e => { if (e.target.id === 'win') closeWin(); });
+// × und Esc: aus einem Geschenk zurück zu den Geschenken, sonst Karte schließen
+const winBack = () => { if (!$('win').classList.contains('on')) return; if (!$('gview').hidden) { showMain(); $('gcard').focus({preventScroll: true}); } else closeWin(); };
+$('wclose').addEventListener('click', winBack);
+$('win').addEventListener('click', e => { if (e.target.id === 'win') winBack(); });
 $('gopen').addEventListener('click', () => openWin($('gopen')));
 
 // ---------- Sudoku
