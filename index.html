@@ -809,7 +809,7 @@ const wdScore = guess => {
   return res;
 };
 const startWordle = () => {
-  activeGame = 'wd'; wdCur = ''; wdReveal = -1;
+  activeGame = 'wd'; wdCur = typeof gState().cur === 'string' ? gState().cur.slice(0, 5) : ''; wdReveal = -1;
   const rows = ['QWERTZUIOPÜ', 'ASDFGHJKLÖÄ', '+YXCVBNM-'];
   $('gbody').innerHTML = '<h3>Wörträtsel</h3><div class="wd" id="wd"></div><p class="note" id="wnote">Finde das Wort mit fünf Buchstaben. Du hast sechs Versuche.</p><div class="kb" id="kb">' +
     rows.map(r => '<div class="kr">' + [...r].map(k => k === '+' ? '<button type="button" class="wide" data-k="Enter">Enter</button>' : k === '-' ? '<button type="button" class="wide" data-k="Backspace" aria-label="Löschen">⌫</button>' : `<button type="button" data-k="${k}">${k}</button>`).join('') + '</div>').join('') + '</div>';
@@ -822,10 +822,10 @@ const wdKey = k => {
   if (wdDone()) return;
   if (k === 'Enter') {
     if (wdCur.length < 5) { const r = $('wd').children[g.wd.length]; r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); $('wnote').className = 'note'; $('wnote').textContent = 'Zu wenig Buchstaben.'; return; }
-    g.wd.push(wdCur); wdReveal = g.wd.length - 1; wdCur = ''; save(); drawWordle(); return;
+    g.wd.push(wdCur); wdReveal = g.wd.length - 1; wdCur = ''; g.cur = ''; save(); drawWordle(); return;
   }
-  if (k === 'Backspace') { wdCur = wdCur.slice(0, -1); drawWordle(); return; }
-  if (/^[A-ZÄÖÜ]$/.test(k) && wdCur.length < 5) { wdCur += k; drawWordle(true); }
+  if (k === 'Backspace') { wdCur = wdCur.slice(0, -1); g.cur = wdCur; save(); drawWordle(); return; }
+  if (/^[A-ZÄÖÜ]$/.test(k) && wdCur.length < 5) { wdCur += k; g.cur = wdCur; save(); drawWordle(true); }
 };
 const drawWordle = pop => {
   const g = gState().wd, best = {};
@@ -848,7 +848,7 @@ const drawWordle = pop => {
   $('kb').querySelectorAll('button[data-k]').forEach(b => { b.classList.remove('g', 'y', 'n'); if (best[b.dataset.k]) b.classList.add(best[b.dataset.k]); });
   const won = g.includes(WD_WORD), n = $('wnote');
   if (won) { n.className = 'note good'; n.textContent = `Richtig! Das Wort ist ${WD_WORD}.`; }
-  else if (g.length >= WD_ROWS) { n.className = 'note'; n.innerHTML = `Das Wort war ${WD_WORD}. <button type="button" class="gback" id="wagain">Nochmal</button>`; $('wagain').addEventListener('click', () => { gState().wd = []; save(); wdCur = ''; drawWordle(); }); }
+  else if (g.length >= WD_ROWS) { n.className = 'note'; n.innerHTML = `Das Wort war ${WD_WORD}. <button type="button" class="gback" id="wagain">Nochmal</button>`; $('wagain').addEventListener('click', () => { gState().wd = []; gState().cur = ''; save(); wdCur = ''; drawWordle(); }); }
   else if (g.length) { n.className = 'note'; n.textContent = `Noch ${WD_ROWS - g.length} Versuch${WD_ROWS - g.length === 1 ? '' : 'e'}.`; }
 };
 // Tastatur am Computer
