@@ -133,6 +133,63 @@ h1{font-weight:300;font-size:clamp(22px,5vw,34px);line-height:1.1;letter-spacing
 .video{aspect-ratio:16/9;border:1.5px solid var(--light);display:grid;place-items:center;color:var(--faint);font-size:15px;margin-bottom:22px}
 .toast{position:fixed;left:50%;bottom:26px;z-index:6;transform:translate(-50%,12px);background:var(--paper);border:1px solid var(--light);padding:10px 18px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.gopen{border-color:#2f7d4f;color:#2f7d4f}
+.gopen:hover:not(:disabled){background:#2f7d4f;color:#fff}
+.gsheet{position:fixed;inset:0;z-index:7;display:none;place-items:center;padding:12px;perspective:1600px;background:rgba(244,246,249,0);transition:background .5s}
+.gsheet.on{display:grid}
+.gsheet.lit{background:rgba(244,246,249,.92);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.gcard{position:relative;width:min(780px,100%);max-height:calc(100% - 8px);overflow:auto;background:#fff;border:1.5px solid var(--ink);padding:clamp(26px,5vw,48px) clamp(16px,5vw,52px) clamp(22px,4vw,40px);box-shadow:0 22px 50px rgba(60,70,85,.14)}
+.gcard:focus{outline:none}
+.gcard .x{top:8px;right:8px;opacity:1;z-index:2}
+.gsent{margin:0 0 6px;text-align:center;color:var(--faint);font-size:15px}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a t b" ". c .";align-items:end;gap:8px clamp(8px,3vw,28px);margin:6px 0 4px}
+.xmas{grid-area:t;align-self:center;margin:0;text-align:center;font:300 clamp(30px,6.4vw,58px)/1.05 Jost,sans-serif;letter-spacing:.06em;color:var(--red)}
+.g0{grid-area:a}.g1{grid-area:b}.g2{grid-area:c}
+.gift{display:grid;justify-items:center;gap:6px;border:0;background:none;padding:6px;cursor:pointer;color:var(--ink);font:400 15px Jost,sans-serif;-webkit-tap-highlight-color:transparent}
+.gift svg{width:100%;max-width:170px;height:auto;overflow:visible;transform-origin:50% 100%;animation:wob 1.6s ease-in-out infinite}
+.g1 svg{animation-delay:-.5s;animation-duration:1.9s}.g2 svg{animation-delay:-1.1s;animation-duration:1.4s}
+@keyframes wob{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
+.gift:hover svg{animation-duration:.7s}
+.gift .lid{transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .6s;transform-box:fill-box;transform-origin:50% 100%}
+.gift.opened svg{animation:none}
+.gift.opened .lid{transform:translate(18%,-55%) rotate(24deg)}
+.gift .lbl{min-height:1.4em;color:var(--faint);font-size:14px}
+.gift:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ghint{text-align:center;margin:10px 0 0;color:var(--faint);font-size:15px}
+.gback{border:0;background:none;padding:6px 0;margin-bottom:10px;font:400 15px Jost,sans-serif;color:var(--mid);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#gbody h3{font-weight:300;font-size:clamp(24px,4.4vw,32px);letter-spacing:.04em;margin:0 0 12px;text-align:center}
+#gbody .note{text-align:center;color:var(--faint);font-size:15px;margin:10px 0 0;min-height:1.4em}
+#gbody .note.good{color:#2f7d4f}
+.gimg{display:block;width:100%;max-height:70vh;object-fit:contain;border:1.5px solid var(--light)}
+.gph{aspect-ratio:4/3;display:grid;place-items:center;border:1.5px dashed var(--light);color:var(--faint);text-align:center;padding:20px}
+.sud{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:min(100%,430px);margin:0 auto;border:2px solid var(--ink);aspect-ratio:1}
+.sud button{border:0;border-right:1px solid #d5d8dc;border-bottom:1px solid #d5d8dc;background:#fff;font:400 clamp(16px,4.4vw,22px)/1 Jost,sans-serif;color:#3266c8;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sud button.gv{color:var(--ink);font-weight:500;cursor:default}
+.sud button.c3{border-right:2px solid var(--ink)}.sud button.r3{border-bottom:2px solid var(--ink)}
+.sud button.hl{background:#eef2f6}.sud button.same{background:#dfe8f3}
+.sud button.sel{background:#c9daf0}
+.sud button.bad{color:var(--red);background:#fbe9e8}
+.sud.solved button{background:#eaf5ee}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:min(100%,430px);margin:12px auto 0}
+.pad button,.kb button{height:46px;border:1.5px solid var(--light);background:#fff;font:400 19px Jost,sans-serif;color:var(--ink);cursor:pointer;border-radius:0;-webkit-tap-highlight-color:transparent;padding:0}
+.pad button:active,.kb button:active{background:#eef0f2}
+.wd{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(100%,300px);margin:0 auto}
+.wd .row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.wd .row.shake{animation:nudge .35s}
+.tl{aspect-ratio:1;display:grid;place-items:center;border:2px solid #d3d6da;font:500 clamp(22px,6vw,30px)/1 Jost,sans-serif;text-transform:uppercase;color:var(--ink);background:#fff}
+.tl.f{border-color:#878a8c}
+.tl.g,.tl.y,.tl.n{color:#fff;animation:flipin .5s ease both}
+.tl.g{background:#6aaa64;border-color:#6aaa64}.tl.y{background:#c9b458;border-color:#c9b458}.tl.n{background:#787c7e;border-color:#787c7e}
+@keyframes flipin{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.tl.pop{animation:pop .12s}
+@keyframes pop{50%{transform:scale(1.1)}}
+.kb{display:grid;gap:6px;width:min(100%,500px);margin:14px auto 0}
+.kb .kr{display:flex;gap:4px;justify-content:center}
+.kb button{flex:1 1 0;min-width:0;height:52px;font-size:16px;font-weight:500;background:#e6e8ea;border:0}
+.kb button.wide{flex:1.6 1 0;font-size:13px}
+.kb button.g{background:#6aaa64;color:#fff}.kb button.y{background:#c9b458;color:#fff}.kb button.n{background:#787c7e;color:#fff}
+@media(max-width:600px){.gifts{grid-template-areas:"t t t" "a b c";align-items:end}.xmas{margin-bottom:10px}.kb button{height:48px;font-size:15px}.kb .kr{gap:3px}}
+@media(prefers-reduced-motion:reduce){.gift svg,.tl.g,.tl.y,.tl.n,.tl.pop{animation:none}.gift .lid{transition:none}}
 @media(max-width:600px){.wrap{padding-top:60px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.words{gap:12px 16px}.word{gap:5px}}
 @media(prefers-reduced-motion:reduce){.door.nudge,.tile.new,.below input.bad{animation:none}.toast{transition:none}}
 </style>
@@ -159,6 +216,7 @@ h1{font-weight:300;font-size:clamp(22px,5vw,34px);line-height:1.1;letter-spacing
     <div class="words" id="words"></div>
     <div class="check">
       <button class="btn" id="check" type="button" disabled>Prüfen</button>
+      <button class="btn gopen" id="gopen" type="button" hidden>Deine Geschenke</button>
       <p id="msg" role="status"></p>
     </div>
   </section>
@@ -177,12 +235,23 @@ h1{font-weight:300;font-size:clamp(22px,5vw,34px);line-height:1.1;letter-spacing
   <button class="x" id="dclose" type="button" aria-label="Schließen">×</button>
 </div>
 
-<div class="sheet" id="win" role="dialog" aria-modal="true" aria-labelledby="wt">
-  <div class="card done">
-    <h2 id="wt">Richtig</h2>
-    <p id="wsent"></p>
-    <div class="video">Hier kommt das Video</div>
-    <button class="btn" type="button" id="wclose">Schließen</button>
+<div class="gsheet" id="win" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="gcard" id="gcard" tabindex="-1">
+    <button class="x on" id="wclose" type="button" aria-label="Schließen">×</button>
+    <div id="gmain">
+      <p class="gsent" id="wsent"></p>
+      <div class="gifts">
+        <button class="gift g0" type="button" data-g="0" aria-label="Geschenk 1"></button>
+        <h2 class="xmas" id="gt">Merry Xmas</h2>
+        <button class="gift g1" type="button" data-g="1" aria-label="Geschenk 2"></button>
+        <button class="gift g2" type="button" data-g="2" aria-label="Geschenk 3"></button>
+      </div>
+      <p class="ghint" id="ghint">Tipp ein Geschenk an.</p>
+    </div>
+    <div id="gview" hidden>
+      <button class="gback" id="gback" type="button">← Zurück zu den Geschenken</button>
+      <div id="gbody"></div>
+    </div>
   </div>
 </div>
 <div class="rsheet" id="rules" role="dialog" aria-modal="true" aria-labelledby="rt">
@@ -351,6 +420,7 @@ const slotEls = [...document.querySelectorAll('.slot')];
 const tileHTML = n => `<span class="tile${selected === n ? ' sel' : ''}${newTile === n ? ' new' : ''}" role="button" tabindex="0" data-n="${n}" aria-label="Buchstabe ${letterOf(n)}">${letterOf(n)}</span>`;
 const render = () => {
   paintDoors();
+  $('gopen').hidden = !state.won;
   const placed = new Set(state.slots.filter(Boolean));
   const free = Object.keys(state.answers).map(Number).filter(n => !placed.has(n) && letterOf(n));
   $('pool').innerHTML = free.length ? free.map(tileHTML).join('') : '<span class="empty">Für jede richtige Antwort landet hier ein Buchstabe.</span>';
@@ -569,9 +639,6 @@ below.addEventListener('submit', async e => {
 });
 $('dclose').addEventListener('click', closeDoor);
 stage.addEventListener('click', e => { if (e.target === stage) closeDoor(); });
-const closeWin = () => { $('win').classList.remove('on'); if (lastFocus) lastFocus.focus(); };
-$('wclose').addEventListener('click', closeWin);
-$('win').addEventListener('click', e => { if (e.target.id === 'win') closeWin(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDoor(); closeWin(); } });
 
 // Spielregeln: klappt aus dem Button oben rechts auf und wieder hinein
@@ -603,6 +670,204 @@ $('rclose').addEventListener('click', closeRules);
 $('rules').addEventListener('click', e => { if (e.target.id === 'rules') closeRules(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRules(); });
 
+// ---------- Geschenke (nach dem richtigen Satz)
+const GIFT_IMG = ''; // z. B. 'bilder/geschenk.jpg', sobald das Bild da ist
+const GIFT_LBL = ['Bild', 'Sudoku', 'Wörträtsel'];
+const sentenceText = () => {
+  let k = 0;
+  const ws = WORDS.map(n => SOL.slice(k, k += n).join('').toLocaleLowerCase('de-DE'));
+  return ws.map((w, j) => (j === 0 || j === 2 ? w[0].toLocaleUpperCase('de-DE') + w.slice(1) : w) + (j === 3 ? ',' : '')).join(' ') + '.';
+};
+const gState = () => {
+  if (!state.gift || typeof state.gift !== 'object') state.gift = {};
+  const g = state.gift;
+  if (!Array.isArray(g.open)) g.open = [0, 0, 0];
+  if (typeof g.sud !== 'string') g.sud = '';
+  if (!Array.isArray(g.wd)) g.wd = [];
+  return g;
+};
+const giftSVG = i => {
+  const v = [{w: 88, h: 62}, {w: 66, h: 80}, {w: 100, h: 46}][i];
+  const W = 120, H = 140, bx = (W - v.w) / 2, by = H - v.h - 2, ly = by - 16;
+  const ink = 'stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"';
+  const red = 'stroke="#c4302b" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"';
+  let deco = '';
+  if (i === 0) for (let x = bx + 8; x < bx + v.w - 10; x += 12) if (Math.abs(x - 60) > 9) deco += `<path d="M${x} ${by + 10}l6 ${v.h - 20}" ${ink} stroke-width="1.2"/>`;
+  if (i === 1) for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { const x = bx + 9 + c * 16, y = by + 14 + r * 22 + (c % 2) * 8; if (Math.abs(x - 60) > 9) deco += `<circle cx="${x}" cy="${y}" r="2.6" ${ink} stroke-width="1.2"/>`; }
+  if (i === 2) { let d = `M${bx + 6} ${by + v.h / 2}`; for (let x = bx + 6, up = 1; x < bx + v.w - 6; x += 8, up = -up) d += `l8 ${up * 8}`; deco = `<path d="${d}" ${ink} stroke-width="1.2"/>`; }
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <rect x="${bx}" y="${by}" width="${v.w}" height="${v.h}" ${ink}/>${deco}
+    <rect x="56" y="${by}" width="8" height="${v.h}" ${red} fill="#fff"/>
+    <g class="lid"><rect x="${bx - 6}" y="${ly}" width="${v.w + 12}" height="16" ${ink} fill="#fff"/>
+      <rect x="56" y="${ly}" width="8" height="16" ${red}/>
+      <path d="M60 ${ly}c-6-14-26-20-28-10s16 10 28 10zM60 ${ly}c6-14 26-20 28-10s-16 10-28 10z" ${red}/>
+      <circle cx="60" cy="${ly - 1}" r="3" ${red} fill="#fff"/></g></svg><span class="lbl"></span>`;
+};
+document.querySelectorAll('.gift').forEach(b => { b.innerHTML = giftSVG(+b.dataset.g); });
+const drawGifts = () => {
+  const g = gState();
+  document.querySelectorAll('.gift').forEach(b => {
+    const i = +b.dataset.g, o = !!g.open[i];
+    b.classList.toggle('opened', o);
+    b.querySelector('.lbl').textContent = o ? GIFT_LBL[i] : '';
+    b.setAttribute('aria-label', o ? GIFT_LBL[i] + ' öffnen' : `Geschenk ${i + 1}`);
+  });
+  $('ghint').textContent = g.open.every(Boolean) ? 'Alle Geschenke ausgepackt. Frohe Weihnachten!' : 'Tipp ein Geschenk an.';
+};
+let activeGame = null;
+const showMain = () => { activeGame = null; $('gview').hidden = true; $('gmain').hidden = false; drawGifts(); };
+const showGift = i => {
+  $('gmain').hidden = true; $('gview').hidden = false; $('gcard').scrollTop = 0;
+  if (i === 0) { activeGame = null; $('gbody').innerHTML = '<h3>Für dich</h3>' + (GIFT_IMG ? `<img class="gimg" src="${GIFT_IMG}" alt="Weihnachtsgeschenk">` : '<div class="gph">Hier kommt bald dein Bild.</div>'); }
+  if (i === 1) startSudoku();
+  if (i === 2) startWordle();
+};
+document.querySelectorAll('.gift').forEach(b => b.addEventListener('click', () => {
+  const i = +b.dataset.g, g = gState();
+  if (g.open[i]) { showGift(i); return; }
+  g.open[i] = 1; save(); b.classList.add('opened'); b.querySelector('.lbl').textContent = GIFT_LBL[i];
+  setTimeout(() => showGift(i), DUR ? 750 : 0);
+}));
+$('gback').addEventListener('click', showMain);
+
+// Karte öffnen und schließen (klappt aus dem Button heraus)
+let winFrom = null, winBusy = false;
+const fromRect = (card, el) => {
+  const b = el.getBoundingClientRect(), c = card.getBoundingClientRect();
+  return `translate(${(b.left + b.width / 2) - (c.left + c.width / 2)}px, ${(b.top + b.height / 2) - (c.top + c.height / 2)}px) scale(${Math.max(.05, b.width / c.width)}, ${Math.max(.05, b.height / c.height)}) rotateY(-180deg)`;
+};
+const openWin = from => {
+  if (winBusy || $('win').classList.contains('on')) return; winBusy = true;
+  winFrom = from; $('wsent').textContent = sentenceText(); showMain();
+  $('win').classList.add('on'); void $('gcard').offsetWidth;
+  requestAnimationFrame(() => $('win').classList.add('lit'));
+  const done = () => { winBusy = false; $('gcard').focus({preventScroll: true}); };
+  if (!DUR || !$('gcard').animate || !from) { done(); return; }
+  $('gcard').animate([{transform: fromRect($('gcard'), from), opacity: .4}, {transform: 'none', opacity: 1}], {duration: 900, easing: 'cubic-bezier(.45,.05,.2,1)'}).onfinish = done;
+};
+const closeWin = () => {
+  if (winBusy || !$('win').classList.contains('on')) return; winBusy = true;
+  $('win').classList.remove('lit'); activeGame = null;
+  const target = winFrom && !winFrom.hidden ? winFrom : $('gopen');
+  const done = () => { $('win').classList.remove('on'); winBusy = false; if (target && !target.hidden) target.focus({preventScroll: true}); };
+  if (!DUR || !$('gcard').animate || !target || target.hidden) { done(); return; }
+  const a = $('gcard').animate([{transform: 'none', opacity: 1}, {transform: fromRect($('gcard'), target), opacity: .2}], {duration: DUR, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'forwards'});
+  a.onfinish = () => { done(); a.cancel(); };
+};
+$('wclose').addEventListener('click', closeWin);
+$('win').addEventListener('click', e => { if (e.target.id === 'win') closeWin(); });
+$('gopen').addEventListener('click', () => openWin($('gopen')));
+
+// ---------- Sudoku
+const SUD_P = '000009000300820091897601402060080010570000200000070506700000003003040127124000000';
+const SUD_S = '612459378345827691897631452269385714578164239431972586756218943983546127124793865';
+let sud = [], sudSel = -1;
+const sameUnit = (a, b) => { const ra = a / 9 | 0, ca = a % 9, rb = b / 9 | 0, cb = b % 9; return ra === rb || ca === cb || ((ra / 3 | 0) === (rb / 3 | 0) && (ca / 3 | 0) === (cb / 3 | 0)); };
+const startSudoku = () => {
+  activeGame = 'sud';
+  const g = gState();
+  sud = (g.sud.length === 81 ? g.sud : SUD_P).split('');
+  for (let i = 0; i < 81; i++) if (SUD_P[i] !== '0') sud[i] = SUD_P[i];
+  sudSel = -1;
+  $('gbody').innerHTML = '<h3>Sudoku</h3><div class="sud" id="sud"></div><div class="pad" id="pad">' +
+    [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-v="${n}">${n}</button>`).join('') + '<button type="button" data-v="0" aria-label="Löschen">⌫</button></div><p class="note" id="snote">Tipp ein Feld an und dann eine Zahl.</p>';
+  $('sud').innerHTML = Array.from({length: 81}, (_, i) => `<button type="button" data-i="${i}" class="${SUD_P[i] !== '0' ? 'gv' : ''}${i % 9 === 2 || i % 9 === 5 ? ' c3' : ''}${(i / 9 | 0) === 2 || (i / 9 | 0) === 5 ? ' r3' : ''}"></button>`).join('');
+  $('sud').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sudSel = +b.dataset.i; drawSud(); });
+  $('pad').addEventListener('click', e => { const b = e.target.closest('button'); if (b) sudSet(b.dataset.v); });
+  drawSud();
+};
+const sudSet = v => {
+  if (sudSel < 0 || SUD_P[sudSel] !== '0' || sud.join('') === SUD_S) return;
+  sud[sudSel] = v; gState().sud = sud.join(''); save(); drawSud();
+};
+const drawSud = () => {
+  const solved = sud.join('') === SUD_S;
+  const cells = $('sud').children, sv = sudSel >= 0 ? sud[sudSel] : '0';
+  for (let i = 0; i < 81; i++) {
+    const c = cells[i], v = sud[i];
+    c.textContent = v === '0' ? '' : v;
+    const bad = v !== '0' && SUD_P[i] === '0' && sud.some((w, j) => j !== i && w === v && sameUnit(i, j));
+    c.classList.toggle('bad', bad);
+    c.classList.toggle('sel', i === sudSel);
+    c.classList.toggle('hl', sudSel >= 0 && i !== sudSel && sameUnit(i, sudSel));
+    c.classList.toggle('same', sv !== '0' && v === sv && i !== sudSel);
+    c.setAttribute('aria-label', `Zeile ${(i / 9 | 0) + 1}, Spalte ${i % 9 + 1}` + (v === '0' ? ', leer' : `, ${v}`));
+  }
+  $('sud').classList.toggle('solved', solved);
+  const left = sud.filter(v => v === '0').length;
+  $('snote').className = 'note' + (solved ? ' good' : '');
+  $('snote').textContent = solved ? 'Gelöst! Stark.' : left ? `Noch ${left} Felder frei.` : 'Alles voll, aber irgendwo steckt noch ein Fehler.';
+};
+
+// ---------- Wörträtsel (wie Wordle)
+const WD_WORD = 'LIEBE', WD_ROWS = 6;
+let wdCur = '', wdReveal = -1;
+const wdScore = guess => {
+  const res = Array(5).fill('n'), left = {};
+  for (let i = 0; i < 5; i++) if (guess[i] === WD_WORD[i]) res[i] = 'g'; else left[WD_WORD[i]] = (left[WD_WORD[i]] || 0) + 1;
+  for (let i = 0; i < 5; i++) if (res[i] !== 'g' && left[guess[i]]) { res[i] = 'y'; left[guess[i]]--; }
+  return res;
+};
+const startWordle = () => {
+  activeGame = 'wd'; wdCur = ''; wdReveal = -1;
+  const rows = ['QWERTZUIOPÜ', 'ASDFGHJKLÖÄ', '+YXCVBNM-'];
+  $('gbody').innerHTML = '<h3>Wörträtsel</h3><div class="wd" id="wd"></div><p class="note" id="wnote">Finde das Wort mit fünf Buchstaben. Du hast sechs Versuche.</p><div class="kb" id="kb">' +
+    rows.map(r => '<div class="kr">' + [...r].map(k => k === '+' ? '<button type="button" class="wide" data-k="Enter">Enter</button>' : k === '-' ? '<button type="button" class="wide" data-k="Backspace" aria-label="Löschen">⌫</button>' : `<button type="button" data-k="${k}">${k}</button>`).join('') + '</div>').join('') + '</div>';
+  $('kb').addEventListener('click', e => { const b = e.target.closest('button'); if (b) wdKey(b.dataset.k); });
+  drawWordle();
+};
+const wdDone = () => { const g = gState().wd; return g.includes(WD_WORD) || g.length >= WD_ROWS; };
+const wdKey = k => {
+  const g = gState();
+  if (wdDone()) return;
+  if (k === 'Enter') {
+    if (wdCur.length < 5) { const r = $('wd').children[g.wd.length]; r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); $('wnote').className = 'note'; $('wnote').textContent = 'Zu wenig Buchstaben.'; return; }
+    g.wd.push(wdCur); wdReveal = g.wd.length - 1; wdCur = ''; save(); drawWordle(); return;
+  }
+  if (k === 'Backspace') { wdCur = wdCur.slice(0, -1); drawWordle(); return; }
+  if (/^[A-ZÄÖÜ]$/.test(k) && wdCur.length < 5) { wdCur += k; drawWordle(true); }
+};
+const drawWordle = pop => {
+  const g = gState().wd, best = {};
+  let html = '';
+  for (let r = 0; r < WD_ROWS; r++) {
+    html += '<div class="row">';
+    if (r < g.length) {
+      const sc = wdScore(g[r]);
+      [...g[r]].forEach((ch, i) => {
+        const rank = {g: 3, y: 2, n: 1};
+        if (!best[ch] || rank[sc[i]] > rank[best[ch]]) best[ch] = sc[i];
+        html += `<div class="tl ${sc[i]}" style="${r === wdReveal ? `animation-delay:${i * .18}s` : 'animation:none'}">${ch}</div>`;
+      });
+    } else if (r === g.length && !wdDone()) {
+      for (let i = 0; i < 5; i++) html += `<div class="tl${wdCur[i] ? ' f' : ''}${pop && i === wdCur.length - 1 ? ' pop' : ''}">${wdCur[i] || ''}</div>`;
+    } else html += '<div class="tl"></div>'.repeat(5);
+    html += '</div>';
+  }
+  $('wd').innerHTML = html; wdReveal = -1;
+  $('kb').querySelectorAll('button[data-k]').forEach(b => { b.classList.remove('g', 'y', 'n'); if (best[b.dataset.k]) b.classList.add(best[b.dataset.k]); });
+  const won = g.includes(WD_WORD), n = $('wnote');
+  if (won) { n.className = 'note good'; n.textContent = `Richtig! Das Wort ist ${WD_WORD}.`; }
+  else if (g.length >= WD_ROWS) { n.className = 'note'; n.innerHTML = `Das Wort war ${WD_WORD}. <button type="button" class="gback" id="wagain">Nochmal</button>`; $('wagain').addEventListener('click', () => { gState().wd = []; save(); wdCur = ''; drawWordle(); }); }
+  else if (g.length) { n.className = 'note'; n.textContent = `Noch ${WD_ROWS - g.length} Versuch${WD_ROWS - g.length === 1 ? '' : 'e'}.`; }
+};
+// Tastatur am Computer
+document.addEventListener('keydown', e => {
+  if (!$('win').classList.contains('on') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (activeGame === 'wd') {
+    const k = e.key === 'Enter' || e.key === 'Backspace' ? e.key : e.key.length === 1 ? e.key.toLocaleUpperCase('de-DE') : '';
+    if (k) { e.preventDefault(); wdKey(k); }
+  } else if (activeGame === 'sud') {
+    if (/^[1-9]$/.test(e.key)) { e.preventDefault(); sudSet(e.key); }
+    else if (['Backspace', 'Delete', '0'].includes(e.key)) { e.preventDefault(); sudSet('0'); }
+    else if (e.key.startsWith('Arrow') && sudSel >= 0) {
+      e.preventDefault();
+      const d = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9}[e.key], n = sudSel + d;
+      if (n >= 0 && n < 81 && !(d === -1 && sudSel % 9 === 0) && !(d === 1 && sudSel % 9 === 8)) { sudSel = n; drawSud(); }
+    }
+  }
+});
+
 // Prüfen
 $('check').addEventListener('click', () => {
   const idx = state.slots.map((n, i) => n ? i : -1).filter(i => i >= 0);
@@ -611,10 +876,8 @@ $('check').addEventListener('click', () => {
   wrongSet = checkOpen() ? new Set(bad) : new Set();
   render();
   if (placed === TOTAL && !bad.length) {
-    let k = 0;
-    const ws = WORDS.map(n => SOL.slice(k, k += n).join('').toLocaleLowerCase('de-DE'));
-    $('wsent').textContent = ws.map((w, j) => (j === 0 || j === 2 ? w[0].toLocaleUpperCase('de-DE') + w.slice(1) : w) + (j === 3 ? ',' : '')).join(' ') + '.';
-    lastFocus = $('check'); $('win').classList.add('on'); $('wclose').focus(); }
+    if (!state.won) { state.won = true; save(); }
+    render(); openWin($('check')); }
   else if (placed === 1) $('msg').textContent = right ? 'Der Buchstabe sitzt richtig.' : 'Der Buchstabe sitzt noch nicht richtig.';
   else if (right === placed) $('msg').textContent = `Alle ${placed} Buchstaben sitzen richtig.`;
   else $('msg').textContent = `${right} von ${placed} Buchstaben ${right === 1 ? 'sitzt' : 'sitzen'} richtig.`;
