@@ -324,7 +324,9 @@ const ORDER = [14,3,21,8,1,17,10,23,5,12,19,7,2,16,24,11,6,20,9,13,22,4,18,15];
 const DB_URL = 'https://opwtefvjwkucygmqfbrx.supabase.co';
 const DB_KEY = 'sb_publishable_3tXxmarnPW-zzRj6oQXhNg_79K7ra4K';
 
-const preview = location.hash === '#vorschau';
+// #vorschau = Kalender wie am 10.12.; #geschenke = Geschenkkarte direkt testen (beides getrennt gespeichert)
+const giftPreview = location.hash === '#geschenke';
+const preview = location.hash === '#vorschau' || giftPreview;
 const now = preview ? new Date(YEAR, 11, 10, 12) : new Date();
 const KEY = 'adventsquiz-' + YEAR + (preview ? '-vorschau' : '');
 const inDec = now.getFullYear() === YEAR && now.getMonth() === 11;
@@ -522,7 +524,8 @@ const login = async name => {
   if (uid !== name.toLocaleLowerCase('de-DE')) return;
   if (r && r !== 'none' && valid(r)) { state = r; ls.set(KEY + '-u-' + uid, JSON.stringify(state)); fill(); }
   else if (r === 'none') push();
-  if (!state.rules) setTimeout(openRules, 400);
+  if (giftPreview) { state.rules = true; setTimeout(() => openWin($('check')), 400); }
+  else if (!state.rules) setTimeout(openRules, 400);
 };
 $('login').addEventListener('submit', e => {
   e.preventDefault();
