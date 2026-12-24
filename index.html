@@ -156,6 +156,8 @@ h1{font-weight:300;font-size:clamp(22px,5vw,34px);line-height:1.1;letter-spacing
 .gift .lbl{min-height:1.4em;color:var(--faint);font-size:14px}
 .gift:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .ghint{text-align:center;margin:10px 0 0;color:var(--faint);font-size:15px}
+.gtop{position:sticky;top:-26px;z-index:1;background:#fff;display:block;padding:10px 44px 10px 0!important;margin-top:-10px}
+.gfoot{text-align:center;margin:14px 0 0}
 .gback{border:0;background:none;padding:6px 0;margin-bottom:10px;font:400 15px Jost,sans-serif;color:var(--mid);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 #gbody h3{font-weight:300;font-size:clamp(24px,4.4vw,32px);letter-spacing:.04em;margin:0 0 12px;text-align:center}
 #gbody .note{text-align:center;color:var(--faint);font-size:15px;margin:10px 0 0;min-height:1.4em}
@@ -249,8 +251,9 @@ h1{font-weight:300;font-size:clamp(22px,5vw,34px);line-height:1.1;letter-spacing
       <p class="ghint" id="ghint">Tipp ein Geschenk an.</p>
     </div>
     <div id="gview" hidden>
-      <button class="gback" id="gback" type="button">← Zurück zu den Geschenken</button>
+      <button class="gback gtop" id="gback" type="button">← Zurück zu den Geschenken</button>
       <div id="gbody"></div>
+      <p class="gfoot"><button class="gback" id="gback2" type="button">← Zurück zu den Geschenken</button></p>
     </div>
   </div>
 </div>
@@ -732,6 +735,7 @@ document.querySelectorAll('.gift').forEach(b => b.addEventListener('click', () =
   setTimeout(() => showGift(i), DUR ? 750 : 0);
 }));
 $('gback').addEventListener('click', showMain);
+$('gback2').addEventListener('click', () => { showMain(); $('gcard').scrollTop = 0; });
 
 // Karte öffnen und schließen (klappt aus dem Button heraus)
 let winFrom = null, winBusy = false;
@@ -758,7 +762,7 @@ const closeWin = () => {
   a.onfinish = () => { done(); a.cancel(); };
 };
 // × und Esc: aus einem Geschenk zurück zu den Geschenken, sonst Karte schließen
-const winBack = () => { if (!$('win').classList.contains('on')) return; if (!$('gview').hidden) { showMain(); $('gcard').focus({preventScroll: true}); } else closeWin(); };
+const winBack = () => closeWin();
 $('wclose').addEventListener('click', winBack);
 $('win').addEventListener('click', e => { if (e.target.id === 'win') winBack(); });
 $('gopen').addEventListener('click', () => openWin($('gopen')));
